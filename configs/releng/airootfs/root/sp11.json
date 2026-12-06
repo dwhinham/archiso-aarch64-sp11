@@ -24,7 +24,7 @@
 		"sp11-mac-fixup"
 	],
 	"custom_commands": [
-		"printf '%s clk_ignore_unused pd_ignore_unused arm64.nopauth systemd.mask=tpm2.target\\n' \"$(sed -n 's/^options //p' /boot/loader/entries/*.conf | head -1)\" > /etc/kernel/cmdline",
+		"printf '%s clk_ignore_unused pd_ignore_unused arm64.nopauth systemd.mask=tpm2.target\\n' \"$(sed -n 's/^options //p' \"$(ls -t /boot/loader/entries/*_linux-sp11.conf | head -1)\")\" > /etc/kernel/cmdline",
 		"linux-sp11-mkuki"
 	]
 }
