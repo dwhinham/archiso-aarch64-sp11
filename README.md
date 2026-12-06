@@ -42,7 +42,7 @@ This project is not affiliated with other Surface Pro 11 images; please don't us
 3. Reboot the laptop; hold down Volume Up as the machine reboots to get to the EFI menu.
 4. Tap "Boot configuration" and swipe left on "USB Storage" to boot it immediately.
    - ⚠ **Do not rely on boot priority (e.g. USB Storage being at the top of the list) alone, you MUST enter the UEFI menu and swipe to boot otherwise you will run into problems.**
-5. **WAIT PATIENTLY** approx. 2-3 minutes for boot to complete - **black screen is normal for a few minutes** while things decompress, **JUST LEAVE IT ALONE**.
+5. **WAIT PATIENTLY** approx. 2-3 minutes for boot to complete - **black screen is normal for a few seconds whilst initramfs is loaded**, then you should see decompress-to-RAM progress.
 
 ## Installation
 
