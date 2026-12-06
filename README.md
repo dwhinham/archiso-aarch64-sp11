@@ -82,7 +82,7 @@ Some patches may be going through the upstreaming process already; [check the LK
 - Volume buttons implemented; patch applied upstream.
 - Mic distortion fixed; patch applied upstream.
 - HDMI/DP audio output; patch applied upstream.
-- AudioReach topology [merged upstream](https://github.com/linux-msm/audioreach-topology/pull/76); needs time to trickle down to new `linux-firmware` release; for now we provide [sp11-audioreach-topology].
+- AudioReach topology [merged upstream](https://github.com/linux-msm/audioreach-topology/pull/76); shipped in `linux-firmware-qcom` 20261124.
 - ALSA UCM profiles [merged upstream](https://github.com/alsa-project/alsa-ucm-conf/pull/847); awaiting new release, for now we provide [alsa-ucm-conf-sp11].
 - Iris hardware video decoder/encoder enabled; patch in review upsteam.
 
@@ -119,6 +119,5 @@ Tips appreciated but never expected:
 [installation guide]: https://wiki.archlinux.org/title/Installation_guide
 [iptsd]: https://github.com/linux-surface/iptsd
 [sp11-mac-fixup]: https://github.com/dwhinham/archlinux-repo/tree/main/sp11-mac-fixup
-[sp11-audioreach-topology]: https://github.com/dwhinham/archlinux-repo/tree/main/sp11-audioreach-topology
 [alsa-ucm-conf-sp11]: https://github.com/dwhinham/archlinux-repo/tree/main/alsa-ucm-conf-sp11
 [hexagonrpc]: https://github.com/linux-msm/hexagonrpc

@@ -123,6 +123,5 @@ archinstall-aarch64
 alsa-ucm-conf-sp11
 dwhinham-keyring
 sp11-ath12k-board
-sp11-audioreach-topology
 sp11-grab-fw
 sp11-mac-fixup
