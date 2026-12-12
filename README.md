@@ -28,6 +28,7 @@ This project is not affiliated with other Surface Pro 11 images; please don't us
 | Flex Keyboard             |       ✅      | Only when attached to the Surface Pro; not sure about Bluetooth yet.                                                                                       |
 | Suspend/resume            |       ✅      | Seems to be working reliably but needs more testing.                                                                                                       |
 | Cameras (and status LEDs) |       ❌       | Not investigated yet; some support may come with Bryan O'Donoghue's patch series[^9].                                                                      |
+| TPM                       |       ❌       | No TPM device is detected by kernel. This is a limitation for all X1 machines; work ongoing upstream[^10].                                                 |
 
 ## Boot instructions
 
@@ -115,6 +116,7 @@ Tips appreciated but never expected:
 [^7]: https://lore.kernel.org/lkml/20260908-topic-usb4phy-v5-0-73aac69578ef@oss.qualcomm.com/
 [^8]: https://lore.kernel.org/lkml/20260609-send-upstream-v4-0-b843d5e6ced3@chromium.org/
 [^9]: https://lore.kernel.org/lkml/20260917-x1e-camss-csi2-phy-dtsi-v7-0-1a63eb35838b@linaro.org/
+[^10]: https://lore.kernel.org/lkml/20261120-tpm_qcom_driver-v5-0-3d9321ace107@oss.qualcomm.com/
 
 [installation guide]: https://wiki.archlinux.org/title/Installation_guide
 [iptsd]: https://github.com/linux-surface/iptsd
