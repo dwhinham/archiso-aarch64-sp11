@@ -28,6 +28,7 @@ This project is not affiliated with other Surface Pro 11 images; please don't us
 | Flex Keyboard             |       ✅      | Working attached and wirelessly via Bluetooth. Use [sp11-bt-tools] to either share a Windows BT pairing or create a Linux-exclusive pairing.                                       |
 | Suspend/resume            |       ✅      | Seems to be working reliably but needs more testing.                                                                                                       |
 | Cameras (and status LEDs) |       ❌       | Not investigated yet; some support may come with Bryan O'Donoghue's patch series[^9].                                                                      |
+| TPM                       |       ❌       | Requires a driver for `qcom.tz.mssecapp` aka. 'Pluton'. See [issue #49](https://github.com/dwhinham/archiso-aarch64-sp11/issues/49).                       |
 
 ## Boot instructions
 
