@@ -24,8 +24,8 @@ This project is not affiliated with other Surface Pro 11 images; please don't us
 | Bluetooth                 |       ✅      | Requires some `udev` rules to set up a valid MAC address. [sp11-mac-fixup] takes care of this.                                                             |
 | 5G modem                  |       ✅      | Working thanks to the work of @jimmielin.                                                                                                                  |
 | Audio                     |       ✅      | Speakers working but intentionally limited in volume to avoid damage (as with all X1E machines) because hardware speaker protection is not implemented yet. Microphone is working. |
-| Touchscreen/Pen           |       ✅      | Working thanks to the work of Jingyuan Liang[^8], @scuggo[^5] and @orvitpng[^6]. Requires [iptsd].                                                         |
-| Flex Keyboard             |       ✅      | Only when attached to the Surface Pro; not sure about Bluetooth yet.                                                                                       |
+| Touchscreen/Pen           |       ✅      | Working thanks to the work of Jingyuan Liang[^8], @scuggo[^5] and @orvitpng[^6]. Requires [iptsd]. Pen buttons require Bluetooth pairing (see Flex Keyboard below).                |
+| Flex Keyboard             |       ✅      | Working attached and wirelessly via Bluetooth. Use [sp11-bt-tools] to either share a Windows BT pairing or create a Linux-exclusive pairing.                                       |
 | Suspend/resume            |       ✅      | Seems to be working reliably but needs more testing.                                                                                                       |
 | Cameras (and status LEDs) |       ❌       | Not investigated yet; some support may come with Bryan O'Donoghue's patch series[^9].                                                                      |
 
@@ -62,6 +62,7 @@ The instructions in the [Installation guide] mostly apply, but here are some not
 - Edit `/etc/sp11-mac.conf` and set your Bluetooth and Wi-Fi MAC addresses. You can [get them from Windows](https://wiki.debian.org/InstallingDebianOn/Thinkpad/X13s#Note_Wi-Fi_and_Bluetooth_mac_addresses).
 - Run `echo "blacklist qcom_battmgr" | sudo tee /etc/modprobe.d/no-qcom-battmgr.conf` to blacklist the Qualcomm battery driver and keep the Surface SAM battery driver. This prevents duplicate batteries being reported. The Surface driver should be better on this machine as it reports cycle count, serial number etc. properly whereas `qcom_battmgr` does not.
 - If you've installed a desktop environment and you see `qcom_q6v5_pas 6800000.remoteproc: Handover signaled, but it already happened` spam in `dmesg`, run `sudo systemctl mask iio-sensor-proxy.service`. Further userspace work ([hexagonrpc]) is needed to get ambient light, compass, gyro etc. sensors working.
+- If you want to use the Flex Keyboard wirelessly (and the pen's buttons), use `sp11-bt-import-win` to share a Bluetooth pairing with Windows (useful for dual-booting) or `sp11-bt-pair` to try to pair them whilst attached to the tablet. These tools are mostly self-documenting, but further information may be found in [issue #44](https://github.com/dwhinham/archiso-aarch64-sp11/issues/44).
 
 ## Kernel
 
@@ -118,6 +119,7 @@ Tips appreciated but never expected:
 
 [installation guide]: https://wiki.archlinux.org/title/Installation_guide
 [iptsd]: https://github.com/linux-surface/iptsd
+[sp11-bt-tools]: https://github.com/dwhinham/archlinux-repo/tree/main/sp11-bt-tools
 [sp11-mac-fixup]: https://github.com/dwhinham/archlinux-repo/tree/main/sp11-mac-fixup
 [alsa-ucm-conf-sp11]: https://github.com/dwhinham/archlinux-repo/tree/main/alsa-ucm-conf-sp11
 [hexagonrpc]: https://github.com/linux-msm/hexagonrpc
